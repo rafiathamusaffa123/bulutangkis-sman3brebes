@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendaftaran Eskul Bulu Tangkis - SMA Negeri 3 Brebes</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        :root {
+            --deep-space: #0a0f2d;
+            --electric-blue: #0066ff;
+            --neon-cyan: #00f5ff;
+            --crystal-blue: #00b4ff;
+            --glow-blue: #0099ff;
+            --accent-gold: #ffd700;
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.15);
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0a0f2d, #00183d, #00264d);
+            background-size: 400% 400%;
+            animation: cosmicFloat 15s ease infinite;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        @keyframes cosmicFloat {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+        
+        .floating-shuttle {
+            position: fixed;
+            font-size: 2.5rem;
+            opacity: 0.8;
+            z-index: -1;
+            animation: cosmicFloat 25s linear infinite;
+            filter: drop-shadow(0 0 10px var(--neon-cyan));
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(25px);
+            border-radius: 30px;
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.5),
+                0 0 100px rgba(0, 102, 255, 0.1);
+            overflow: hidden;
+            position: relative;
+            border: 1px solid var(--glass-border);
+        }
+        
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(0, 102, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(0, 245, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(0, 180, 255, 0.05) 0%, transparent 50%);
+            z-index: -1;
+            border-radius: 30px;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, 
+                rgba(10, 15, 45, 0.95) 0%, 
+                rgba(0, 102, 255, 0.85) 50%, 
+                rgba(0, 245, 255, 0.75) 100%);
+            padding: 50px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, 
+                transparent, var(--accent-gold), var(--neon-cyan), transparent);
+            animation: shimmer 3s ease-in-out infinite;
+        }
+        
+        @keyframes shimmer {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+        
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            width: 140px;
+            height: 140px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 30px;
+            border: 3px solid var(--electric-blue);
+            box-shadow: 
+                0 0 40px rgba(0, 102, 255, 0.6),
+                inset 0 0 40px rgba(0, 102, 255, 0.2);
+            animation: logoPulse 4s ease-in-out infinite alternate;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        @keyframes logoPulse {
+            from { 
+                box-shadow: 0 0 30px rgba(0, 102, 255, 0.6),
+                           inset 0 0 30px rgba(0, 102, 255, 0.2);
+                transform: scale(1);
+            }
+            to { 
+                box-shadow: 0 0 60px rgba(0, 245, 255, 0.8),
+                           inset 0 0 50px rgba(0, 245, 255, 0.3);
+                transform: scale(1.05);
+            }
+        }
+        
+        .logo-content {
+            color: white;
+            font-weight: 800;
+            font-size: 2rem;
+            text-align: center;
+            text-shadow: 0 0 20px rgba(0, 102, 255, 0.8);
+            z-index: 2;
+        }
+        
+        .school-info {
+            text-align: left;
+            flex: 1;
+        }
+        
+        .header h1 {
+            font-size: 3.2rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ffffff, var(--neon-cyan), var(--crystal-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 5px 25px rgba(0, 102, 255, 0.4);
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        
+        .header h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            color: var(--accent-gold);
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+        }
+        
+        .header p {
+            font-size: 1.4rem;
+            font-style: italic;
+            margin-top: 20px;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 15px rgba(0, 245, 255, 0.6);
+            font-weight: 500;
+        }
+        
+        .shuttlecock {
+            position: absolute;
+            top: 40px;
+            right: 40px;
+            font-size: 5rem;
+            animation: shuttleOrbit 6s ease-in-out infinite;
+            filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.7));
+        }
+        
+        @keyframes shuttleOrbit {
+            0%, 100% { 
+                transform: translateY(0) rotate(0deg) scale(1);
+            }
+            25% { 
+                transform: translateY(-20px) rotate(90deg) scale(1.1);
+            }
+            50% { 
+                transform: translateY(0) rotate(180deg) scale(1);
+            }
+            75% { 
+                transform: translateY(20px) rotate(270deg) scale(1.1);
+            }
+        }
+        
+        .form-container {
+            padding: 50px;
+        }
+        
+        .form-section {
+            margin-bottom: 35px;
+            padding: 30px;
+            background: var(--glass-bg);
+            border-radius: 25px;
+            box-shadow: 
+                0 10px 40px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(15px);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .form-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.1), 
+                transparent);
+            transition: left 0.6s ease;
+        }
+        
+        .form-section:hover {
+            transform: translateY(-8px);
+            box-shadow: 
+                0 20px 50px rgba(0, 102, 255, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+        
+        .form-section:hover::before {
+            left: 100%;
+        }
+        
+        .section-title {
+            font-size: 1.6rem;
+            color: var(--neon-cyan);
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid var(--electric-blue);
+            display: inline-block;
+            font-weight: 700;
+            text-shadow: 0 0 15px rgba(0, 245, 255, 0.4);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 50%;
+            height: 3px;
+            background: var(--accent-gold);
+            animation: titleUnderline 3s ease-in-out infinite alternate;
+        }
+        
+        @keyframes titleUnderline {
+            0% { width: 30%; }
+            100% { width: 70%; }
+        }
+        
+        .form-group {
+            margin-bottom: 30px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 12px;
+            font-weight: 600;
+            color: var(--crystal-blue);
+            font-size: 1.15rem;
+            text-shadow: 0 0 10px rgba(0, 180, 255, 0.3);
+        }
+        
+        input[type="text"],
+        input[type="tel"],
+        input[type="email"],
+        textarea {
+            width: 100%;
+            padding: 18px 25px;
+            border: 2px solid rgba(0, 102, 255, 0.3);
+            border-radius: 15px;
+            font-size: 1.1rem;
+            transition: all 0.4s ease;
+            background: rgba(255, 255, 255, 0.07);
+            color: white;
+            backdrop-filter: blur(10px);
+        }
+        
+        input[type="text"]:focus,
+        input[type="tel"]:focus,
+        input[type="email"]:focus,
+        textarea:focus {
+            border-color: var(--electric-blue);
+            box-shadow: 
+                0 0 25px rgba(0, 102, 255, 0.6),
+                inset 0 0 15px rgba(0, 102, 255, 0.1);
+            outline: none;
+            background: rgba(255, 255, 255, 0.12);
+            transform: scale(1.02);
+        }
+        
+        input::placeholder,
+        textarea::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+            font-style: italic;
+        }
+        
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .radio-group {
+            margin-bottom: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 18px 25px;
+            border-radius: 15px;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .radio-group::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(0, 102, 255, 0.2), 
+                transparent);
+            transition: left 0.6s ease;
+        }
+        
+        .radio-group:hover {
+            background: rgba(0, 102, 255, 0.15);
+            transform: translateX(12px);
+            border-color: rgba(0, 102, 255, 0.4);
+        }
+        
+        .radio-group:hover::before {
+            left: 100%;
+        }
+        
+        .radio-group label {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0;
+            font-weight: 500;
+            cursor: pointer;
+            color: white;
+            position: relative;
+            z-index: 2;
+        }
+        
+        input[type="radio"] {
+            margin-right: 18px;
+            transform: scale(1.4);
+            accent-color: var(--electric-blue);
+        }
+        
+        .btn-submit {
+            background: linear-gradient(135deg, var(--electric-blue), var(--neon-cyan));
+            color: white;
+            border: none;
+            padding: 22px 50px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: block;
+            margin: 50px auto 0;
+            box-shadow: 
+                0 15px 35px rgba(0, 102, 255, 0.5),
+                0 0 30px rgba(0, 245, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-submit::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.4), 
+                transparent);
+            transition: left 0.7s ease;
+        }
+        
+        .btn-submit:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 
+                0 25px 50px rgba(0, 102, 255, 0.7),
+                0 0 50px rgba(0, 245, 255, 0.5);
+        }
+        
+        .btn-submit:hover::before {
+            left: 100%;
+        }
+        
+        .btn-submit:active {
+            transform: translateY(-4px) scale(1.02);
+        }
+        
+        .badge {
+            position: absolute;
+            top: 30px;
+            left: -45px;
+            background: linear-gradient(135deg, var(--electric-blue), var(--neon-cyan));
+            color: white;
+            padding: 18px 55px;
+            transform: rotate(-45deg);
+            font-weight: 800;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+            font-size: 1.1rem;
+            z-index: 10;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+            letter-spacing: 1px;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 30px;
+            background: rgba(10, 15, 45, 0.9);
+            color: var(--neon-cyan);
+            font-size: 1.1rem;
+            border-top: 1px solid var(--glass-border);
+        }
+        
+        .info-box {
+            background: rgba(0, 102, 255, 0.25);
+            border-left: 5px solid var(--electric-blue);
+            padding: 25px;
+            margin-bottom: 30px;
+            border-radius: 0 20px 20px 0;
+            display: flex;
+            align-items: center;
+            backdrop-filter: blur(15px);
+            animation: infoPulse 3s ease-in-out infinite alternate;
+            box-shadow: 0 10px 30px rgba(0, 102, 255, 0.3);
+        }
+        
+        @keyframes infoPulse {
+            from { 
+                box-shadow: 0 10px 30px rgba(0, 102, 255, 0.3);
+                transform: scale(1);
+            }
+            to { 
+                box-shadow: 0 15px 40px rgba(0, 245, 255, 0.4);
+                transform: scale(1.01);
+            }
+        }
+        
+        .info-box i {
+            font-size: 2rem;
+            color: var(--neon-cyan);
+            margin-right: 25px;
+            text-shadow: 0 0 15px rgba(0, 245, 255, 0.6);
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .header h2 {
+                font-size: 1.7rem;
+            }
+            
+            .form-container {
+                padding: 30px;
+            }
+            
+            .logo-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo {
+                margin-right: 0;
+                margin-bottom: 25px;
+            }
+            
+            .badge {
+                transform: rotate(-45deg) scale(0.7);
+                left: -50px;
+                top: 20px;
+            }
+            
+            .shuttlecock {
+                font-size: 3.5rem;
+                top: 25px;
+                right: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Stars -->
+    <div class="stars" id="stars"></div>
+    
+    <!-- Floating shuttlecocks -->
+    <div class="floating-shuttle" style="top:8%; left:4%;">🏸</div>
+    <div class="floating-shuttle" style="top:18%; right:6%;">🏸</div>
+    <div class="floating-shuttle" style="bottom:12%; left:8%;">🏸</div>
+    <div class="floating-shuttle" style="bottom:22%; right:12%;">🏸</div>
+    
+    <div class="container">
+        <div class="badge">PENDAFTARAN</div>
+        <div class="header">
+            <div class="shuttlecock">🏸</div>
+            <div class="logo-container">
+                <div class="logo">
+                    <div class="logo-content">
+                        SMAN 3<br>BREBES
+                    </div>
+                </div>
+                <div class="school-info">
+                    <h1>FORMULIR PENDAFTARAN BULUTANGKIS</h1>
+                    <h2>BADMINTON CLUB SMAN 3 BREBES</h2>
+                    <p>"Smash Impianmu, Raih Prestasimu!"</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="form-container">
+            <div class="info-box">
+                <i class="fas fa-info-circle"></i>
+                <div>Formulir akan dikirim ke WhatsApp setelah diisi lengkap</div>
+            </div>
+            
+            <form id="registrationForm">
+                <!-- Identitas Siswa -->
+                <div class="form-section">
+                    <h3 class="section-title">Identitas Siswa</h3>
+                    
+                    <div class="form-group">
+                        <label for="nama">Nama Lengkap</label>
+                        <input type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="kelas">Kelas</label>
+                        <input type="text" id="kelas" name="kelas" placeholder="" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="telepon">Nomor Telepon Aktif</label>
+                        <input type="tel" id="telepon" name="telepon" placeholder="Contoh: 081234567890" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="Contoh: nama@email.com" required>
+                    </div>
+                </div>
+                
+                <!-- Pengalaman Bermain -->
+                <div class="form-section">
+                    <h3 class="section-title">Pengalaman Bermain Bulutangkis</h3>
+                    
+                    <div class="radio-group">
+                        <label>
+                            <input type="radio" name="pengalaman" value="pemula" required>
+                            Belum pernah bermain / Baru ingin mencoba
+                        </label>
+                    </div>
+                    
+                    <div class="radio-group">
+                        <label>
+                            <input type="radio" name="pengalaman" value="pernah">
+                            Sudah pernah bermain, namun belum serius
+                        </label>
+                    </div>
+                    
+                    <div class="radio-group">
+                        <label>
+                            <input type="radio" name="pengalaman" value="sering">
+                            Sering bermain dan cukup menguasai teknik dasar
+                        </label>
+                    </div>
+                    
+                    <div class="radio-group">
+                        <label>
+                            <input type="radio" name="pengalaman" value="berpengalaman">
+                            Pernah ikut pelatihan/klub/kompetisi
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- Tujuan Bergabung -->
+                <div class="form-section">
+                    <h3 class="section-title">Tujuan Bergabung dengan Ekskul</h3>
+                    
+                    <div class="radio-group">
+                        <label>
+                            <input type="radio" name="tujuan" value="hobi" required>
+                            Untuk menyalurkan hobi dan mencari keringat
+                        </label>
+                    </div>
+                    
+                    <div class="radio-group">
+                        <label>
+                            <input type="radio" name="tujuan" value="skill">
+                            Untuk meningkatkan skill dan kebugaran
+                        </label>
+                    </div>
+                    
+                    <div class="radio-group">
+                        <label>
+                            <input type="radio" name="tujuan" value="kompetisi">
+                            Untuk mewakili sekolah dalam kompetisi
+                        </label>
+                    </div>
+                    
+                    <div class="radio-group">
+                        <label>
+                            <input type="radio" name="tujuan" value="lainnya">
+                            Lainnya: <input type="text" id="tujuan-lainnya" name="tujuan-lainnya" 
+                            style="width: 60%; margin-left: 10px; padding: 10px; background: rgba(255,255,255,0.1); 
+                            border: 1px solid rgba(255,255,255,0.3); border-radius: 10px; color: white;" 
+                            placeholder="Tulis tujuan lainnya">
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- Alasan Utama -->
+                <div class="form-section">
+                    <h3 class="section-title">Apa alasan utama Anda memilih Ekstrakurikuler Bulutangkis SMAN 3 Brebes?</h3>
+                    
+                    <div class="radio-group">
+                        <label>
+                            <input type="radio" name="alasan_utama" value="teman" required>
+                            Ingin mencari teman baru dan mengisi waktu luang
+                        </label>
+                    </div>
+                    
+                    <div class="radio-group">
+                        <label>
+                            <input type="radio" name="alasan_utama" value="atlet">
+                            Tertarik untuk menjadi atlet dan meraih prestasi bagi sekolah
+                        </label>
+                    </div>
+                    
+                    <div class="radio-group">
+                        <label>
+                            <input type="radio" name="alasan_utama" value="kebugaran">
+                            Ingin meningkatkan kebugaran dan kesehatan fisik
+                        </label>
+                    </div>
+                    
+                    <div class="radio-group">
+                        <label>
+                            <input type="radio" name="alasan_utama" value="dasar">
+                            Sudah memiliki dasar bermain dan ingin diasah oleh pelatih
+                        </label>
+                    </div>
+                    
+                    <div class="radio-group">
+                        <label>
+                            <input type="radio" name="alasan_utama" value="lainnya_alasan">
+                            Lainnya: <input type="text" id="alasan-lainnya" name="alasan-lainnya" 
+                            style="width: 60%; margin-left: 10px; padding: 10px; background: rgba(255,255,255,0.1); 
+                            border: 1px solid rgba(255,255,255,0.3); border-radius: 10px; color: white;" 
+                            placeholder="Tulis alasan lainnya">
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- Pemain Favorit -->
+                <div class="form-section">
+                    <h3 class="section-title">Siapa pemain Bulutangkis favorit Anda?</h3>
+                    
+                    <div class="form-group">
+                        <input type="text" id="pemain_favorit" name="pemain_favorit" placeholder="Contoh: Kevin Sanjaya, Marcus Gideon, dll.">
+                    </div>
+                </div>
+                
+                <!-- Target/Impian -->
+                <div class="form-section">
+                    <h3 class="section-title">Target atau impian terbesar Anda jika bergabung dengan ekskul ini?</h3>
+                    
+                    <div class="form-group">
+                        <textarea id="target" name="target" placeholder="Tuliskan target dan impian Anda dalam bulutangkis..." required></textarea>
+                    </div>
+                </div>
+                
+                <!-- Peralatan -->
+                <div class="form-section">
+                    <h3 class="section-title">Peralatan Bulutangkis</h3>
+                    
+                    <div class="radio-group">
+                        <label>
+                            <input type="radio" name="peralatan" value="ya" required>
+                            Ya, saya memiliki peralatan bulutangkis sendiri (Raket)
+                        </label>
+                    </div>
+                    
+                    <div class="radio-group">
+                        <label>
+                            <input type="radio" name="peralatan" value="tidak">
+                            Tidak, saya tidak memiliki peralatan bulutangkis sendiri
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- Alasan Bergabung -->
+                <div class="form-section">
+                    <h3 class="section-title">Alasan ingin masuk eskul bulutangkis</h3>
+                    
+                    <div class="form-group">
+                        <textarea id="alasan" name="alasan" placeholder="Ceritakan alasan dan motivasi Anda bergabung dengan ekskul bulutangkis..." required></textarea>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn-submit">
+                    <i class="fab fa-whatsapp"></i> KIRIM 
+                </button>
+            </form>
+        </div>
+        
+        <div class="footer">
+            &copy; 2025 SMA NEGERI 3 BREBES - Badminton Club | Contact: 087730365877 & 08988140505
+        </div>
+    </div>
+
+    <script>
+        // Create stars for background
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const starsCount = 150;
+            
+            for (let i = 0; i < starsCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                
+                // Random properties
+                const size = Math.random() * 3;
+                const posX = Math.random() * 100;
+                const posY = Math.random() * 100;
+                const delay = Math.random() * 3;
+                const duration = 2 + Math.random() * 2;
+                
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.left = `${posX}%`;
+                star.style.top = `${posY}%`;
+                star.style.animationDelay = `${delay}s`;
+                star.style.animationDuration = `${duration}s`;
+                
+                starsContainer.appendChild(star);
+            }
+        }
+        
+        // Form submission
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validasi form
+            const requiredFields = ['nama', 'kelas', 'telepon', 'email', 'target', 'alasan'];
+            let isValid = true;
+            
+            requiredFields.forEach(field => {
+                const element = document.getElementById(field);
+                if (!element.value.trim()) {
+                    isValid = false;
+                    element.style.borderColor = '#ff4444';
+                } else {
+                    element.style.borderColor = '';
+                }
+            });
+            
+            // Check radio buttons
+            const radioGroups = ['pengalaman', 'tujuan', 'alasan_utama', 'peralatan'];
+            radioGroups.forEach(group => {
+                const radios = document.querySelectorAll(`input[name="${group}"]`);
+                const checked = Array.from(radios).some(radio => radio.checked);
+                if (!checked) {
+                    isValid = false;
+                    // Highlight the radio group
+                    const radioGroup = document.querySelectorAll(`input[name="${group}"]`)[0].closest('.form-section');
+                    radioGroup.style.boxShadow = '0 0 20px rgba(255, 68, 68, 0.5)';
+                }
+            });
+            
+            if (!isValid) {
+                alert('Harap lengkapi semua data yang diperlukan!');
+                return;
+            }
+            
+            // Mengumpulkan data form
+            const formData = new FormData(this);
+            const data = {};
+            for (const [key, value] of formData.entries()) {
+                data[key] = value;
+            }
+            
+            // Format data untuk WhatsApp
+            const whatsappNumber = "6287730365877";
+            
+            const message = `Halo, saya ingin mendaftar eskul bulutangkis SMAN 3 Brebes.
+
+*IDENTITAS SISWA:*
+Nama: ${data.nama}
+Kelas: ${data.kelas}
+Telepon: ${data.telepon}
+Email: ${data.email}
+
+*PENGALAMAN BERMAIN:*
+${document.querySelector('input[name="pengalaman"]:checked').parentElement.textContent.trim()}
+
+*TUJUAN BERGABUNG:*
+${data.tujuan === 'lainnya' ? data['tujuan-lainnya'] : document.querySelector('input[name="tujuan"]:checked').parentElement.textContent.trim()}
+
+*ALASAN UTAMA:*
+${data.alasan_utama === 'lainnya_alasan' ? data['alasan-lainnya'] : document.querySelector('input[name="alasan_utama"]:checked').parentElement.textContent.trim()}
+
+*PEMAIN FAVORIT:*
+${data.pemain_favorit || 'Tidak disebutkan'}
+
+*TARGET/IMPIAN:*
+${data.target}
+
+*PERALATAN:*
+${document.querySelector('input[name="peralatan"]:checked').parentElement.textContent.trim()}
+
+*ALASAN BERGABUNG:*
+${data.alasan}
+
+Terima kasih.`;
+            
+            // Encode pesan untuk URL
+            const encodedMessage = encodeURIComponent(message);
+            
+            // Redirect ke WhatsApp
+            window.open(`https://wa.me/${whatsappNumber}?text=${encodedMessage}`, '_blank');
+            
+            // Tampilkan konfirmasi
+            alert('Formulir berhasil diisi! Anda akan diarahkan ke WhatsApp untuk mengirimkan pendaftaran.');
+        });
+        
+        // Handle perubahan pada radio button "Lainnya"
+        document.querySelectorAll('input[name="tujuan"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const lainnyaInput = document.getElementById('tujuan-lainnya');
+                if (this.value === 'lainnya') {
+                    lainnyaInput.required = true;
+                    lainnyaInput.style.display = 'inline-block';
+                } else {
+                    lainnyaInput.required = false;
+                }
+            });
+        });
+        
+        document.querySelectorAll('input[name="alasan_utama"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const lainnyaInput = document.getElementById('alasan-lainnya');
+                if (this.value === 'lainnya_alasan') {
+                    lainnyaInput.required = true;
+                    lainnyaInput.style.display = 'inline-block';
+                } else {
+                    lainnyaInput.required = false;
+                }
+            });
+        });
+        
+        // Add smooth animations to form sections on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all form sections
+        document.querySelectorAll('.form-section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            observer.observe(section);
+        });
+        
+        // Initialize stars
+        createStars();
+    </script>
+</body>
+</html>
